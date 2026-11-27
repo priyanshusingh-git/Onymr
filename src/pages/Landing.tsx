@@ -1,5 +1,6 @@
 import { useNavigate } from 'react-router-dom';
 import { useAuthStore, createAnonymousSession } from '@/stores/authStore';
+import { OnymrLogo } from '@/components/OnymrLogo';
 import { motion } from 'framer-motion';
 import {
   Shield, Brain, Users, EyeOff, Timer, MessageSquare,
@@ -73,8 +74,8 @@ export default function Landing() {
           className="flex items-center justify-between mb-20 py-3 px-4 rounded-xl border border-white/[0.06] bg-[#121215]/70 backdrop-blur-md"
         >
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-white/10 flex items-center justify-center font-mono font-bold text-sm text-white">
-              Ø
+            <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-white/10 flex items-center justify-center text-white">
+              <OnymrLogo size={18} />
             </div>
             <div className="flex items-baseline gap-2">
               <span className="font-semibold tracking-tight text-white text-base">Onymr</span>

@@ -3,6 +3,7 @@ import { Outlet, NavLink, useNavigate, Link } from 'react-router-dom';
 import { useAuthStore } from '@/stores/authStore';
 import { useUIStore } from '@/stores/uiStore';
 import { cn, getReputationTier } from '@/lib/utils';
+import { OnymrLogo } from '@/components/OnymrLogo';
 import {
   LayoutDashboard, BookOpen, Plus, Brain, Swords, MessageCircle,
   Trophy, BarChart3, Menu, X, LogOut, Shield, Eye, EyeOff, Zap,
@@ -48,8 +49,8 @@ export default function Layout() {
         <div className="p-5 border-b border-white/[0.06]">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-zinc-900 border border-white/10 flex items-center justify-center font-mono font-bold text-sm text-white shadow-sm">
-                Ø
+              <div className="w-9 h-9 rounded-lg bg-zinc-900 border border-white/10 flex items-center justify-center text-white shadow-sm">
+                <OnymrLogo size={20} />
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
@@ -160,6 +161,7 @@ export default function Layout() {
             <Menu className="w-5 h-5" />
           </button>
           <div className="flex items-center gap-2">
+            <OnymrLogo size={18} className="text-white" />
             <span className="font-semibold text-sm text-white">Onymr</span>
           </div>
           <div className="w-5" />
