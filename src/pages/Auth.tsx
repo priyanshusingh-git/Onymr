@@ -5,8 +5,8 @@ import api from '@/lib/api';
 import { toast } from 'sonner';
 import { motion, AnimatePresence } from 'framer-motion';
 import {
-  Shield, Zap, Lock, Mail, User, Eye, EyeOff, RefreshCw,
-  Sparkles, ArrowRight, CheckCircle2, GraduationCap
+  Shield, Lock, Mail, User, Eye, EyeOff, RefreshCw,
+  Sparkles, ArrowRight, GraduationCap
 } from 'lucide-react';
 import { generateNickname, generateAvatar } from '@/lib/utils';
 
@@ -31,7 +31,6 @@ export default function Auth() {
   const [isCustomizingAlias, setIsCustomizingAlias] = useState(false);
   const [isGeneratingAlias, setIsGeneratingAlias] = useState(false);
 
-  // Initialize random alias on mount
   useEffect(() => {
     generateNewAlias();
   }, []);
@@ -51,7 +50,7 @@ export default function Auth() {
       setAlias(generateNickname());
       setAvatar(generateAvatar());
     } finally {
-      setTimeout(() => setIsGeneratingAlias(false), 250);
+      setTimeout(() => setIsGeneratingAlias(false), 200);
     }
   };
 
@@ -115,43 +114,48 @@ export default function Auth() {
   };
 
   return (
-    <div className="min-h-screen relative flex items-center justify-center px-4 py-12 overflow-hidden">
-      {/* Background Orbs */}
-      <div className="absolute inset-0 pointer-events-none overflow-hidden">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-neon-cyan/10 rounded-full blur-3xl animate-float" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-neon-violet/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '-3s' }} />
-      </div>
+    <div className="min-h-screen bg-[#09090b] text-zinc-100 relative flex items-center justify-center px-4 py-12 overflow-hidden selection:bg-zinc-800 selection:text-white">
+      {/* Dark Ambient Grid & Top Illumination */}
+      <div className="absolute inset-0 bg-grid bg-radial-fade opacity-50 pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[700px] h-[320px] bg-gradient-to-b from-white/[0.04] to-transparent blur-3xl pointer-events-none" />
 
-      <div className="relative z-10 w-full max-w-lg">
+      {/* Subtle Glow Spheres */}
+      <div className="absolute -top-32 -left-32 w-96 h-96 bg-cyan-500/[0.04] rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-purple-500/[0.04] rounded-full blur-3xl pointer-events-none" />
+
+      <div className="relative z-10 w-full max-w-md">
         {/* Brand Header */}
         <div className="text-center mb-8">
-          <Link to="/" className="inline-flex items-center gap-3 group mb-4">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-neon-cyan to-neon-violet flex items-center justify-center shadow-lg shadow-neon-violet/20 group-hover:scale-105 transition-transform">
-              <Zap className="w-6 h-6 text-white" />
+          <Link to="/" className="inline-flex items-center gap-2.5 group mb-4">
+            <div className="w-10 h-10 rounded-xl bg-zinc-900 border border-white/10 flex items-center justify-center font-mono font-bold text-base text-white shadow-md group-hover:border-white/20 transition-all">
+              Ø
             </div>
-            <span className="text-2xl font-black gradient-text">Onymr</span>
+            <div className="flex items-baseline gap-1.5">
+              <span className="font-semibold text-xl tracking-tight text-white">Onymr</span>
+              <span className="text-[10px] font-mono text-zinc-500 border border-zinc-800 px-1.5 py-0.5 rounded">v0.1</span>
+            </div>
           </Link>
-          <h2 className="text-2xl font-bold text-white mb-1">
-            {mode === 'register' ? 'Create Student Account' : 'Welcome Back'}
-          </h2>
-          <p className="text-sm text-slate-400">
+          <h1 className="text-2xl font-bold tracking-tight text-white mb-1.5">
+            {mode === 'register' ? 'Create Student Account' : 'Sign in to Onymr'}
+          </h1>
+          <p className="text-xs text-zinc-400 font-mono">
             {mode === 'register'
-              ? 'Get your permanent student page, track streaks, and retain your anonymous alias'
-              : 'Sign in to access your personal Student Hub and saved progress'}
+              ? 'Save your progress, streaks, and permanent anonymous persona'
+              : 'Enter your credentials to access your Student Hub'}
           </p>
         </div>
 
-        {/* Auth Box */}
-        <div className="glass rounded-2xl p-6 sm:p-8 border border-white/10 shadow-2xl backdrop-blur-xl">
+        {/* Dark Auth Box */}
+        <div className="rounded-2xl border border-white/[0.08] bg-[#121215]/90 backdrop-blur-2xl p-6 sm:p-7 shadow-2xl shadow-black/80">
           {/* Mode Switcher Tabs */}
-          <div className="flex rounded-xl bg-white/5 p-1 mb-6 border border-white/5">
+          <div className="flex rounded-xl bg-[#0c0c0e] p-1 mb-6 border border-white/[0.06]">
             <button
               type="button"
               onClick={() => setMode('register')}
-              className={`flex-1 py-2 text-sm font-semibold rounded-lg transition-all ${
+              className={`flex-1 py-2 text-xs font-mono font-medium rounded-lg transition-all ${
                 mode === 'register'
-                  ? 'bg-gradient-to-r from-neon-cyan/20 to-neon-violet/20 text-white border border-neon-cyan/30 shadow'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-zinc-800/90 text-white border border-white/10 shadow-sm'
+                  : 'text-zinc-400 hover:text-zinc-200'
               }`}
             >
               Create Account
@@ -159,10 +163,10 @@ export default function Auth() {
             <button
               type="button"
               onClick={() => setMode('login')}
-              className={`flex-1 py-2 text-sm font-semibold rounded-lg transition-all ${
+              className={`flex-1 py-2 text-xs font-mono font-medium rounded-lg transition-all ${
                 mode === 'login'
-                  ? 'bg-gradient-to-r from-neon-cyan/20 to-neon-violet/20 text-white border border-neon-cyan/30 shadow'
-                  : 'text-slate-400 hover:text-white'
+                  ? 'bg-zinc-800/90 text-white border border-white/10 shadow-sm'
+                  : 'text-zinc-400 hover:text-zinc-200'
               }`}
             >
               Sign In
@@ -173,53 +177,54 @@ export default function Auth() {
             {mode === 'register' ? (
               <motion.form
                 key="register-form"
-                initial={{ opacity: 0, x: -10 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: 10 }}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.2 }}
                 onSubmit={handleRegister}
                 className="space-y-4"
               >
                 {/* Real Name */}
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                    Your Name <span className="text-neon-cyan text-[11px]">(Private to you)</span>
+                  <label className="block text-xs font-mono text-zinc-400 mb-1.5">
+                    Full Name <span className="text-zinc-500 text-[11px]">(Private to you)</span>
                   </label>
                   <div className="relative">
-                    <User className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <User className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       type="text"
                       required
-                      placeholder="e.g. Alex Rivera"
+                      placeholder="Alex Rivera"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
-                      className="w-full bg-slate-900/80 border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-neon-cyan focus:ring-1 focus:ring-neon-cyan transition-colors"
+                      className="w-full bg-[#0c0c0e] border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/20 transition-all font-sans"
                     />
                   </div>
                 </div>
 
                 {/* Email */}
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">
-                    Email Address <span className="text-neon-cyan text-[11px]">(Private login)</span>
+                  <label className="block text-xs font-mono text-zinc-400 mb-1.5">
+                    Email Address <span className="text-zinc-500 text-[11px]">(Private login)</span>
                   </label>
                   <div className="relative">
-                    <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <Mail className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       type="email"
                       required
                       placeholder="alex@university.edu"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full bg-slate-900/80 border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-neon-cyan focus:ring-1 focus:ring-neon-cyan transition-colors"
+                      className="w-full bg-[#0c0c0e] border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/20 transition-all font-sans"
                     />
                   </div>
                 </div>
 
                 {/* Password */}
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">Password</label>
+                  <label className="block text-xs font-mono text-zinc-400 mb-1.5">Password</label>
                   <div className="relative">
-                    <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <Lock className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       type={showPassword ? 'text' : 'password'}
                       required
@@ -227,12 +232,12 @@ export default function Auth() {
                       placeholder="At least 6 characters"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className="w-full bg-slate-900/80 border border-white/10 rounded-xl pl-10 pr-10 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-neon-cyan focus:ring-1 focus:ring-neon-cyan transition-colors"
+                      className="w-full bg-[#0c0c0e] border border-white/10 rounded-xl pl-10 pr-10 py-2.5 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/20 transition-all font-sans"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 transition-colors"
+                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-300 transition-colors"
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -240,30 +245,30 @@ export default function Auth() {
                 </div>
 
                 {/* RANDOM ALIAS GENERATOR SECTION */}
-                <div className="pt-2">
-                  <div className="p-4 rounded-xl bg-gradient-to-br from-neon-violet/10 via-slate-900/60 to-neon-cyan/10 border border-neon-violet/30">
+                <div className="pt-1.5">
+                  <div className="p-3.5 rounded-xl bg-[#0c0c0e] border border-white/[0.08]">
                     <div className="flex items-center justify-between mb-2">
-                      <div className="flex items-center gap-1.5 text-xs font-semibold text-neon-cyan">
-                        <Sparkles className="w-3.5 h-3.5" />
-                        <span>Your Generated Anonymous Alias</span>
+                      <div className="flex items-center gap-1.5 text-xs font-mono font-medium text-zinc-300">
+                        <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+                        <span>Public Anonymous Alias</span>
                       </div>
                       <button
                         type="button"
                         onClick={generateNewAlias}
                         disabled={isGeneratingAlias}
-                        className="inline-flex items-center gap-1 text-[11px] font-medium text-neon-violet hover:text-neon-cyan transition-colors"
+                        className="inline-flex items-center gap-1 text-[11px] font-mono text-zinc-400 hover:text-white transition-colors"
                       >
                         <RefreshCw className={`w-3 h-3 ${isGeneratingAlias ? 'animate-spin' : ''}`} />
-                        <span>Shuffle Alias</span>
+                        <span>Shuffle</span>
                       </button>
                     </div>
 
                     <div className="flex items-center gap-3">
                       <div
-                        className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl shadow-inner transition-transform"
+                        className="w-11 h-11 rounded-lg flex items-center justify-center text-xl shrink-0 border border-white/10"
                         style={{
-                          backgroundColor: avatar.color + '25',
-                          border: `2px solid ${avatar.color}`,
+                          backgroundColor: (avatar.color || '#06b6d4') + '25',
+                          borderColor: (avatar.color || '#06b6d4') + '60',
                         }}
                       >
                         {avatar.emoji}
@@ -275,22 +280,22 @@ export default function Auth() {
                             type="text"
                             value={alias}
                             onChange={(e) => setAlias(e.target.value)}
-                            className="w-full bg-slate-950 border border-neon-cyan/40 rounded-lg px-2.5 py-1 text-sm text-white font-mono"
+                            className="w-full bg-zinc-900 border border-white/20 rounded-md px-2 py-1 text-xs text-white font-mono focus:outline-none focus:border-white/40"
                           />
                         ) : (
-                          <div className="font-mono font-bold text-white text-base tracking-wide truncate">
+                          <div className="font-mono font-semibold text-white text-sm tracking-wide truncate">
                             {alias}
                           </div>
                         )}
-                        <p className="text-[11px] text-slate-400 mt-0.5">
-                          Other students will only see this alias. Your real identity remains protected.
+                        <p className="text-[10px] font-mono text-zinc-500 mt-0.5">
+                          Only this alias is shown in study rooms. Real identity is kept private.
                         </p>
                       </div>
 
                       <button
                         type="button"
                         onClick={() => setIsCustomizingAlias(!isCustomizingAlias)}
-                        className="text-[11px] text-slate-400 hover:text-white underline"
+                        className="text-[11px] font-mono text-zinc-500 hover:text-zinc-300 underline underline-offset-2"
                       >
                         {isCustomizingAlias ? 'Done' : 'Edit'}
                       </button>
@@ -302,7 +307,7 @@ export default function Auth() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full mt-2 py-3 px-4 rounded-xl bg-gradient-to-r from-neon-cyan via-blue-500 to-neon-violet text-white font-semibold text-sm hover:opacity-95 active:scale-[0.99] transition-all flex items-center justify-center gap-2 shadow-lg shadow-neon-cyan/20 disabled:opacity-50"
+                  className="w-full mt-3 py-3 px-4 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-semibold text-xs tracking-wide uppercase transition-all duration-150 flex items-center justify-center gap-2 shadow-lg disabled:opacity-50"
                 >
                   {loading ? (
                     <RefreshCw className="w-4 h-4 animate-spin" />
@@ -318,43 +323,44 @@ export default function Auth() {
             ) : (
               <motion.form
                 key="login-form"
-                initial={{ opacity: 0, x: 10 }}
-                animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -10 }}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+                transition={{ duration: 0.2 }}
                 onSubmit={handleLogin}
                 className="space-y-4"
               >
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">Email Address</label>
+                  <label className="block text-xs font-mono text-zinc-400 mb-1.5">Email Address</label>
                   <div className="relative">
-                    <Mail className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <Mail className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       type="email"
                       required
                       placeholder="alex@university.edu"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full bg-slate-900/80 border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-neon-cyan focus:ring-1 focus:ring-neon-cyan transition-colors"
+                      className="w-full bg-[#0c0c0e] border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/20 transition-all font-sans"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-slate-300 mb-1.5">Password</label>
+                  <label className="block text-xs font-mono text-zinc-400 mb-1.5">Password</label>
                   <div className="relative">
-                    <Lock className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                    <Lock className="w-4 h-4 text-zinc-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
                     <input
                       type={showPassword ? 'text' : 'password'}
                       required
                       placeholder="Your password"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className="w-full bg-slate-900/80 border border-white/10 rounded-xl pl-10 pr-10 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-neon-cyan focus:ring-1 focus:ring-neon-cyan transition-colors"
+                      className="w-full bg-[#0c0c0e] border border-white/10 rounded-xl pl-10 pr-10 py-2.5 text-sm text-zinc-100 placeholder-zinc-600 focus:outline-none focus:border-white/30 focus:ring-1 focus:ring-white/20 transition-all font-sans"
                     />
                     <button
                       type="button"
                       onClick={() => setShowPassword(!showPassword)}
-                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 hover:text-slate-300 transition-colors"
+                      className="absolute right-3.5 top-1/2 -translate-y-1/2 text-zinc-500 hover:text-zinc-300 transition-colors"
                     >
                       {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                     </button>
@@ -364,7 +370,7 @@ export default function Auth() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="w-full mt-4 py-3 px-4 rounded-xl bg-gradient-to-r from-neon-cyan via-blue-500 to-neon-violet text-white font-semibold text-sm hover:opacity-95 active:scale-[0.99] transition-all flex items-center justify-center gap-2 shadow-lg shadow-neon-cyan/20 disabled:opacity-50"
+                  className="w-full mt-4 py-3 px-4 rounded-xl bg-white hover:bg-zinc-200 text-zinc-950 font-semibold text-xs tracking-wide uppercase transition-all duration-150 flex items-center justify-center gap-2 shadow-lg disabled:opacity-50"
                 >
                   {loading ? (
                     <RefreshCw className="w-4 h-4 animate-spin" />
@@ -380,20 +386,20 @@ export default function Auth() {
           </AnimatePresence>
 
           {/* Privacy badge */}
-          <div className="mt-6 pt-5 border-t border-white/5 flex items-center justify-center gap-2 text-xs text-slate-400">
-            <Shield className="w-3.5 h-3.5 text-neon-emerald" />
+          <div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-center gap-2 text-[11px] font-mono text-zinc-500">
+            <Shield className="w-3.5 h-3.5 text-zinc-400" />
             <span>Encrypted credentials · Neon PostgreSQL Cloud</span>
           </div>
         </div>
 
-        {/* Guest fallback link (preserving anonymous flow) */}
+        {/* Guest fallback link */}
         <div className="text-center mt-6">
           <Link
             to="/"
-            className="text-xs text-slate-400 hover:text-white transition-colors inline-flex items-center gap-1.5"
+            className="text-xs font-mono text-zinc-400 hover:text-white transition-colors inline-flex items-center gap-1.5"
           >
             <span>Prefer not to create an account?</span>
-            <span className="text-neon-cyan hover:underline">Launch Anonymous Guest Session →</span>
+            <span className="text-zinc-300 underline underline-offset-4 hover:text-white">Launch Anonymous Session →</span>
           </Link>
         </div>
       </div>
