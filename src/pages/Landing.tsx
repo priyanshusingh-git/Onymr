@@ -2,23 +2,48 @@ import { useNavigate } from 'react-router-dom';
 import { useAuthStore, createAnonymousSession } from '@/stores/authStore';
 import { motion } from 'framer-motion';
 import {
-  Shield, Zap, Brain, Users, Eye, EyeOff, Timer, MessageCircle,
-  Swords, BarChart3, Lock, Sparkles, ArrowRight, Globe, Lightbulb
+  Shield, Brain, Users, EyeOff, Timer, MessageSquare,
+  Swords, BarChart3, Lock, ArrowRight, Sparkles, CheckCircle2,
+  Terminal, Activity
 } from 'lucide-react';
 
-const FEATURES = [
-  { icon: Users, title: 'Vibe Matching', desc: 'Connect by mood & interests, not profiles', color: '#06b6d4' },
-  { icon: Timer, title: 'Study Rooms', desc: 'Anonymous rooms with Pomodoro timer', color: '#8b5cf6' },
-  { icon: Brain, title: 'AI Assistant', desc: 'Explain, quiz, summarize on demand', color: '#10b981' },
-  { icon: Swords, title: 'Mind Battles', desc: 'Gamified quizzes with live competition', color: '#f59e0b' },
-  { icon: MessageCircle, title: 'Thought Drops', desc: 'Post questions, get crowd answers', color: '#ec4899' },
-  { icon: BarChart3, title: 'Growth Tracker', desc: 'Cognitive growth dashboard', color: '#6366f1' },
-  { icon: EyeOff, title: 'Dual Identity', desc: 'Switch between anonymous & nickname', color: '#14b8a6' },
-  { icon: Lock, title: 'E2E Encrypted', desc: 'End-to-end encrypted chats', color: '#f43f5e' },
-  { icon: Globe, title: 'Topic Rooms', desc: 'Java, IoT, AI, and more', color: '#a855f7' },
-  { icon: Lightbulb, title: 'Doubt Detection', desc: 'AI suggests help automatically', color: '#22d3ee' },
-  { icon: Shield, title: 'Privacy First', desc: 'No data storage, no tracking', color: '#84cc16' },
-  { icon: Sparkles, title: 'Daily Challenges', desc: 'Daily questions to keep you sharp', color: '#fb923c' },
+const CAPABILITIES = [
+  {
+    icon: Lock,
+    title: 'Zero-Trace Identity',
+    tag: 'PRIVACY',
+    desc: 'Instant anonymous sessions powered by client-side keypairs. No email, no password, no tracking, and zero database persistence.',
+  },
+  {
+    icon: Timer,
+    title: 'Synchronized Study Rooms',
+    tag: 'FOCUS',
+    desc: 'Shared Pomodoro cycles, ambient audio vibes, and live presence to keep you accountable with peers working on the same domain.',
+  },
+  {
+    icon: Swords,
+    title: 'Mind Battles',
+    tag: 'COMPETITION',
+    desc: 'Real-time synchronous quiz duels across algorithms, system design, and computer science fundamentals.',
+  },
+  {
+    icon: Brain,
+    title: 'Private Study Co-Pilot',
+    tag: 'INTELLIGENCE',
+    desc: 'On-demand explanations, automated doubt detection, and adaptive recall quizzes tailored to your active session.',
+  },
+  {
+    icon: MessageSquare,
+    title: 'Thought Drops',
+    tag: 'COMMUNITY',
+    desc: 'Drop challenging doubts anonymously. Receive crowd answers and peer clarifications without fear of judgment.',
+  },
+  {
+    icon: BarChart3,
+    title: 'Cognitive Telemetry',
+    tag: 'ANALYTICS',
+    desc: 'Track your focus minutes, challenge streaks, and topic mastery stored securely in your browser cache.',
+  },
 ];
 
 export default function Landing() {
@@ -33,166 +58,238 @@ export default function Landing() {
   };
 
   return (
-    <div className="min-h-screen relative overflow-hidden">
-      {/* Animated background orbs */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-neon-cyan/10 rounded-full blur-3xl animate-float" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-neon-violet/10 rounded-full blur-3xl animate-float" style={{ animationDelay: '-3s' }} />
-        <div className="absolute top-1/2 left-1/2 w-64 h-64 bg-neon-emerald/5 rounded-full blur-3xl animate-float" style={{ animationDelay: '-5s' }} />
-      </div>
+    <div className="min-h-screen bg-[#09090b] text-zinc-100 relative overflow-hidden selection:bg-zinc-800 selection:text-white">
+      {/* Subtle Background Grid & Top Ambient Illumination */}
+      <div className="absolute inset-0 bg-grid bg-radial-fade opacity-60 pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[340px] bg-gradient-to-b from-white/[0.04] to-transparent blur-3xl pointer-events-none" />
 
-      {/* Hero Section */}
-      <div className="relative z-10 max-w-6xl mx-auto px-6 pt-12 pb-20">
-        {/* Nav */}
+      {/* Main Container */}
+      <div className="relative z-10 max-w-6xl mx-auto px-6 pt-8 pb-24">
+        {/* Navigation */}
         <motion.nav
-          initial={{ opacity: 0, y: -20 }}
+          initial={{ opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
-          className="flex items-center justify-between mb-20"
+          transition={{ duration: 0.4 }}
+          className="flex items-center justify-between mb-20 py-3 px-4 rounded-xl border border-white/[0.06] bg-[#121215]/70 backdrop-blur-md"
         >
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-neon-cyan to-neon-violet flex items-center justify-center animate-pulse-glow">
-              <Zap className="w-5 h-5 text-white" />
+            <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-white/10 flex items-center justify-center font-mono font-bold text-sm text-white">
+              Ø
             </div>
-            <span className="text-xl font-bold gradient-text">Onymr</span>
+            <div className="flex items-baseline gap-2">
+              <span className="font-semibold tracking-tight text-white text-base">Onymr</span>
+              <span className="text-[10px] font-mono text-zinc-500 border border-zinc-800 px-1.5 py-0.5 rounded">v0.1</span>
+            </div>
           </div>
-          <div className="flex items-center gap-2 text-xs text-slate-500">
-            <Shield className="w-3 h-3" />
-            <span>Privacy First</span>
+
+          <div className="flex items-center gap-4">
+            <div className="hidden sm:flex items-center gap-2 text-xs font-mono text-zinc-400 bg-zinc-900/60 px-3 py-1.5 rounded-lg border border-white/5">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+              <span>Network Active</span>
+            </div>
+            <button
+              onClick={handleEnter}
+              className="btn-primary text-xs px-3.5 py-1.5"
+            >
+              Enter Session
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
           </div>
         </motion.nav>
 
-        {/* Hero Content */}
-        <div className="text-center max-w-4xl mx-auto">
+        {/* Hero Section */}
+        <div className="text-center max-w-3xl mx-auto mb-24">
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="mb-6"
+            transition={{ duration: 0.4, delay: 0.1 }}
+            className="mb-6 inline-flex"
           >
-            <span className="badge badge-violet text-xs px-4 py-1.5">
-              <Lock className="w-3 h-3" />
-              100% Anonymous · Zero Data Storage
-            </span>
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono text-zinc-300 bg-zinc-900/80 border border-white/10 shadow-sm">
+              <Shield className="w-3.5 h-3.5 text-zinc-400" />
+              <span>Zero telemetry · Ephemeral student network</span>
+            </div>
           </motion.div>
 
           <motion.h1
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="text-5xl md:text-7xl font-black mb-6 leading-tight"
+            transition={{ duration: 0.5, delay: 0.2 }}
+            className="text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-white mb-6 leading-[1.08]"
           >
-            Study Together,{' '}
-            <span className="gradient-text">Anonymously</span>
+            Study together.
+            <br />
+            <span className="gradient-text">Completely anonymously.</span>
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="text-lg md:text-xl text-slate-400 mb-10 max-w-2xl mx-auto leading-relaxed"
+            transition={{ duration: 0.5, delay: 0.3 }}
+            className="text-base sm:text-lg text-zinc-400 mb-10 max-w-2xl mx-auto leading-relaxed"
           >
-            Connect with students who share your vibe. Join study rooms, battle in quizzes,
-            get AI-powered help — all without revealing who you are.
+            Connect with peers based on what you are studying right now. Join focus rooms,
+            compete in real-time knowledge battles, and get answers — with zero accounts,
+            zero email, and zero tracking.
           </motion.p>
 
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.4 }}
-            className="flex flex-col sm:flex-row items-center justify-center gap-4"
+            transition={{ duration: 0.5, delay: 0.4 }}
+            className="flex flex-col sm:flex-row items-center justify-center gap-3"
           >
             <button
               id="enter-anonymous-btn"
               onClick={handleEnter}
-              className="btn-primary text-lg px-10 py-4 flex items-center gap-3 group"
+              className="btn-primary text-sm px-6 py-3 w-full sm:w-auto"
             >
-              <EyeOff className="w-5 h-5" />
-              Enter Anonymously
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              <EyeOff className="w-4 h-4" />
+              <span>Launch Anonymous Session</span>
+              <ArrowRight className="w-4 h-4 ml-1" />
             </button>
-            <p className="text-sm text-slate-500 flex items-center gap-2">
-              <Shield className="w-4 h-4" />
-              No sign-up · No personal data
-            </p>
+            <button
+              onClick={handleEnter}
+              className="btn-secondary text-sm px-5 py-3 w-full sm:w-auto"
+            >
+              <Activity className="w-4 h-4 text-zinc-400" />
+              <span>Browse Active Rooms</span>
+            </button>
           </motion.div>
+
+          <div className="mt-8 flex items-center justify-center gap-6 text-xs font-mono text-zinc-500">
+            <span className="flex items-center gap-1.5">
+              <CheckCircle2 className="w-3.5 h-3.5 text-zinc-400" /> No signup required
+            </span>
+            <span className="flex items-center gap-1.5">
+              <CheckCircle2 className="w-3.5 h-3.5 text-zinc-400" /> Client-side encrypted
+            </span>
+            <span className="flex items-center gap-1.5">
+              <CheckCircle2 className="w-3.5 h-3.5 text-zinc-400" /> Ephemeral memory
+            </span>
+          </div>
         </div>
 
-        {/* Stats */}
+        {/* Live Interface Preview Card */}
         <motion.div
-          initial={{ opacity: 0, y: 40 }}
+          initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6 }}
-          className="flex justify-center gap-12 mt-20 mb-20"
+          transition={{ duration: 0.6, delay: 0.5 }}
+          className="rounded-2xl border border-white/10 bg-[#121215]/80 backdrop-blur-xl p-4 sm:p-6 mb-28 shadow-2xl relative"
         >
-          {[
-            { value: '🔒', label: 'E2E Encrypted' },
-            { value: '🧠', label: 'AI Powered' },
-            { value: '🎮', label: 'Gamified Learning' },
-            { value: '👻', label: 'Fully Anonymous' },
-          ].map((stat, i) => (
-            <div key={i} className="text-center">
-              <div className="text-3xl mb-2">{stat.value}</div>
-              <div className="text-xs text-slate-500 font-medium">{stat.label}</div>
+          {/* Mock Window Header */}
+          <div className="flex items-center justify-between pb-4 mb-4 border-b border-white/[0.06] text-xs font-mono text-zinc-400">
+            <div className="flex items-center gap-2">
+              <div className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
+              <div className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
+              <div className="w-2.5 h-2.5 rounded-full bg-zinc-700" />
+              <span className="ml-2 text-zinc-500">onymr://focus-session/dsa-grind</span>
             </div>
-          ))}
+            <div className="flex items-center gap-2 text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
+              <span>E2E Encrypted</span>
+            </div>
+          </div>
+
+          {/* Mock Window Content */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div className="rounded-xl border border-white/[0.06] bg-zinc-900/50 p-4">
+              <div className="text-xs font-mono text-zinc-500 uppercase tracking-wider mb-2">Sync Timer</div>
+              <div className="text-3xl font-mono font-bold text-white tracking-tight">21:45</div>
+              <div className="text-xs text-zinc-400 mt-1 flex items-center gap-1.5">
+                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" /> Deep Focus Mode · Cycle 2/4
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-white/[0.06] bg-zinc-900/50 p-4">
+              <div className="text-xs font-mono text-zinc-500 uppercase tracking-wider mb-2">Active Participants</div>
+              <div className="text-3xl font-mono font-bold text-white tracking-tight">7 Online</div>
+              <div className="text-xs text-zinc-400 mt-1">
+                Silent study · Dynamic DSA problems
+              </div>
+            </div>
+
+            <div className="rounded-xl border border-white/[0.06] bg-zinc-900/50 p-4">
+              <div className="text-xs font-mono text-zinc-500 uppercase tracking-wider mb-2">Cryptographic Key</div>
+              <div className="text-xs font-mono text-zinc-300 truncate bg-zinc-950 p-2 rounded border border-white/5">
+                ed25519:9f1b7b8d3f04276d...
+              </div>
+              <div className="text-[11px] text-zinc-500 mt-1.5">No identity linked</div>
+            </div>
+          </div>
         </motion.div>
 
-        {/* Features Grid */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.8 }}
-        >
-          <h2 className="text-center text-2xl font-bold mb-12">
-            Everything you need to{' '}
-            <span className="gradient-text">learn better</span>
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            {FEATURES.map((feature, i) => (
+        {/* Capabilities Section */}
+        <div className="mb-28">
+          <div className="text-center max-w-xl mx-auto mb-14">
+            <h2 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-3">
+              Engineered for friction-free focus
+            </h2>
+            <p className="text-sm text-zinc-400 leading-relaxed">
+              Every feature is built around user anonymity and cognitive momentum.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {CAPABILITIES.map((cap, i) => (
               <motion.div
-                key={feature.title}
-                initial={{ opacity: 0, y: 20 }}
+                key={cap.title}
+                initial={{ opacity: 0, y: 16 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.9 + i * 0.05 }}
-                className="glass glass-hover rounded-2xl p-5 cursor-default"
+                transition={{ duration: 0.4, delay: 0.1 * i }}
+                className="rounded-xl border border-white/[0.07] bg-[#121215]/60 hover:bg-[#16161a] hover:border-white/[0.15] p-5 transition-all duration-200 group flex flex-col justify-between"
               >
-                <div
-                  className="w-10 h-10 rounded-xl flex items-center justify-center mb-3"
-                  style={{ backgroundColor: feature.color + '20' }}
-                >
-                  <feature.icon className="w-5 h-5" style={{ color: feature.color }} />
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="w-9 h-9 rounded-lg bg-zinc-900 border border-white/10 flex items-center justify-center text-zinc-300 group-hover:text-white group-hover:border-white/20 transition-colors">
+                      <cap.icon className="w-4 h-4" />
+                    </div>
+                    <span className="text-[10px] font-mono font-medium text-zinc-500 tracking-wider">
+                      {cap.tag}
+                    </span>
+                  </div>
+                  <h3 className="text-sm font-semibold text-zinc-100 mb-2 tracking-tight">
+                    {cap.title}
+                  </h3>
+                  <p className="text-xs text-zinc-400 leading-relaxed">
+                    {cap.desc}
+                  </p>
                 </div>
-                <h3 className="font-semibold text-sm mb-1">{feature.title}</h3>
-                <p className="text-xs text-slate-400">{feature.desc}</p>
               </motion.div>
             ))}
           </div>
-        </motion.div>
+        </div>
 
-        {/* Bottom CTA */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.5 }}
-          className="text-center mt-20"
-        >
-          <div className="glass rounded-3xl p-10 max-w-2xl mx-auto">
-            <h3 className="text-2xl font-bold mb-3">Ready to study smarter?</h3>
-            <p className="text-slate-400 mb-6">No accounts. No tracking. Just learning.</p>
+        {/* Call to Action Banner */}
+        <div className="rounded-2xl border border-white/[0.08] bg-gradient-to-b from-zinc-900/80 to-zinc-950 p-8 sm:p-12 text-center max-w-3xl mx-auto relative overflow-hidden shadow-xl">
+          <div className="relative z-10">
+            <h3 className="text-2xl sm:text-3xl font-bold text-white tracking-tight mb-3">
+              Ready to begin?
+            </h3>
+            <p className="text-sm text-zinc-400 max-w-md mx-auto mb-6">
+              Launch an anonymous session in one click. No registration, credentials, or tracking.
+            </p>
             <button
               onClick={handleEnter}
-              className="btn-primary px-8 py-3 flex items-center gap-2 mx-auto"
+              className="btn-primary text-sm px-6 py-2.5 mx-auto"
             >
-              <Zap className="w-4 h-4" />
-              Get Started Now
+              <EyeOff className="w-4 h-4" />
+              <span>Launch Session Now</span>
             </button>
           </div>
-        </motion.div>
-
-        {/* Footer */}
-        <div className="text-center mt-16 text-xs text-slate-600">
-          <p>Onymr © 2026 · Built with privacy in mind</p>
         </div>
+
+        {/* Minimal Footer */}
+        <footer className="mt-20 pt-8 border-t border-white/[0.06] flex flex-col sm:flex-row items-center justify-between text-xs text-zinc-500 gap-4">
+          <div>
+            Onymr © 2026 · Anonymous Student Collaboration Protocol
+          </div>
+          <div className="flex items-center gap-4 font-mono text-[11px]">
+            <span className="flex items-center gap-1.5 text-zinc-400">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" /> All systems nominal
+            </span>
+          </div>
+        </footer>
       </div>
     </div>
   );

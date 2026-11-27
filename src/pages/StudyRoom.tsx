@@ -149,8 +149,8 @@ export default function StudyRoom() {
                   <div key={p.id} className="flex items-center gap-2 text-xs">
                     <span>{p.emoji}</span>
                     <span className="text-slate-400 w-20 truncate">{p.nickname}</span>
-                    <div className="flex-1 h-1.5 rounded-full bg-dark-600 overflow-hidden">
-                      <div className="h-full rounded-full bg-gradient-to-r from-neon-cyan to-neon-violet transition-all" style={{ width: `${p.progress}%` }} />
+                    <div className="flex-1 h-1.5 rounded-full bg-zinc-800 overflow-hidden">
+                      <div className="h-full rounded-full bg-zinc-300 transition-all" style={{ width: `${p.progress}%` }} />
                     </div>
                     <span className="text-slate-500 w-8 text-right">{p.progress}%</span>
                   </div>
@@ -163,8 +163,8 @@ export default function StudyRoom() {
           <div className="flex gap-1 p-1 glass rounded-xl">
             {(['chat', 'doubts'] as const).map((tab) => (
               <button key={tab} onClick={() => setActiveTab(tab)}
-                className={cn('flex-1 px-4 py-2 rounded-lg text-sm font-medium transition-all capitalize',
-                  activeTab === tab ? 'bg-gradient-to-r from-neon-cyan/20 to-neon-violet/20 text-white' : 'text-slate-400 hover:text-white')}>
+                className={cn('flex-1 px-4 py-2 rounded-lg text-xs font-mono transition-all capitalize',
+                  activeTab === tab ? 'bg-zinc-800 text-white font-medium border border-white/10 shadow-sm' : 'text-zinc-400 hover:text-white')}>
                 {tab === 'chat' ? <MessageCircle className="w-4 h-4 inline mr-1" /> : <HelpCircle className="w-4 h-4 inline mr-1" />}{tab}
               </button>
             ))}
@@ -223,7 +223,7 @@ export default function StudyRoom() {
                     </button>
                   </div>
                   {d.answers.length > 0 && (
-                    <div className="mt-3 pl-3 border-l-2 border-neon-emerald/30">
+                    <div className="mt-3 pl-3 border-l-2 border-emerald-500/40">
                       {d.answers.map((a, i) => (
                         <p key={i} className="text-sm text-slate-300">{a}</p>
                       ))}

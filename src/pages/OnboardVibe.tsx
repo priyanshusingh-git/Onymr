@@ -46,16 +46,14 @@ export default function OnboardVibe() {
               whileTap={{ scale: 0.95 }}
               onClick={() => setSelectedMood(mood.id)}
               className={cn(
-                'glass glass-hover rounded-2xl p-6 text-center transition-all duration-300',
-                selectedMood === mood.id && 'ring-2'
+                'rounded-xl border p-5 text-center transition-all duration-150',
+                selectedMood === mood.id
+                  ? 'border-white/20 bg-zinc-800/90 shadow-sm'
+                  : 'border-white/[0.06] bg-[#121215]/60 hover:border-white/[0.12] hover:bg-zinc-900/50'
               )}
-              style={{
-                borderColor: selectedMood === mood.id ? mood.color : undefined,
-                boxShadow: selectedMood === mood.id ? `0 0 30px ${mood.color}30` : undefined,
-              }}
             >
-              <div className="text-4xl mb-3">{mood.emoji}</div>
-              <div className="text-sm font-semibold">{mood.label}</div>
+              <div className="text-3xl mb-2">{mood.emoji}</div>
+              <div className="text-xs font-medium text-zinc-200">{mood.label}</div>
             </motion.button>
           ))}
         </div>
@@ -73,10 +71,10 @@ export default function OnboardVibe() {
               whileTap={{ scale: 0.95 }}
               onClick={() => toggleTopic(topic)}
               className={cn(
-                'px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-200',
+                'px-4 py-2 rounded-lg text-xs font-mono transition-all duration-150 border',
                 selectedTopics.includes(topic)
-                  ? 'bg-gradient-to-r from-neon-cyan/20 to-neon-violet/20 border border-neon-cyan/40 text-white'
-                  : 'glass text-slate-400 hover:text-white'
+                  ? 'bg-white text-zinc-950 font-medium border-white'
+                  : 'bg-zinc-900/60 border-white/[0.06] text-zinc-400 hover:text-white hover:border-white/[0.12]'
               )}
             >
               {selectedTopics.includes(topic) && <Check className="w-3 h-3 inline mr-1" />}
@@ -87,26 +85,25 @@ export default function OnboardVibe() {
       ),
     },
     {
-      title: 'How are you feeling?',
-      subtitle: 'Tag your mental state — help us match you better',
+      title: 'Current Mindset',
+      subtitle: 'Optional status tag for peer matching',
       content: (
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-4 max-w-xl mx-auto">
+        <div className="grid grid-cols-2 md:grid-cols-3 gap-3 max-w-xl mx-auto">
           {MENTAL_STATES.map((state) => (
             <motion.button
               key={state.id}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+              whileHover={{ scale: 1.02 }}
+              whileTap={{ scale: 0.98 }}
               onClick={() => setSelectedState(state.id)}
               className={cn(
-                'glass glass-hover rounded-2xl p-5 text-center transition-all duration-300',
-                selectedState === state.id && 'ring-2 ring-neon-emerald border-neon-emerald/30'
+                'rounded-xl border p-4 text-center transition-all duration-150',
+                selectedState === state.id
+                  ? 'border-white/20 bg-zinc-800/90 shadow-sm'
+                  : 'border-white/[0.06] bg-[#121215]/60 hover:border-white/[0.12] hover:bg-zinc-900/50'
               )}
-              style={{
-                boxShadow: selectedState === state.id ? '0 0 30px rgba(16, 185, 129, 0.2)' : undefined,
-              }}
             >
-              <div className="text-3xl mb-2">{state.emoji}</div>
-              <div className="text-sm font-semibold">{state.label}</div>
+              <div className="text-2xl mb-1.5">{state.emoji}</div>
+              <div className="text-xs font-medium text-zinc-200">{state.label}</div>
             </motion.button>
           ))}
         </div>
@@ -115,24 +112,20 @@ export default function OnboardVibe() {
   ];
 
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-6 relative">
+    <div className="min-h-screen flex flex-col items-center justify-center p-6 relative bg-[#09090b]">
       {/* Background */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/3 left-1/4 w-80 h-80 bg-neon-cyan/5 rounded-full blur-3xl animate-float" />
-        <div className="absolute bottom-1/3 right-1/4 w-80 h-80 bg-neon-violet/5 rounded-full blur-3xl animate-float" style={{ animationDelay: '-3s' }} />
-      </div>
+      <div className="absolute inset-0 bg-grid bg-radial-fade opacity-50 pointer-events-none" />
 
-      <div className="relative z-10 w-full max-w-3xl">
+      <div className="relative z-10 w-full max-w-2xl">
         {/* Progress Bar */}
         <div className="flex gap-2 mb-8">
           {steps.map((_, i) => (
-            <div key={i} className="flex-1 h-1.5 rounded-full overflow-hidden bg-dark-600">
+            <div key={i} className="flex-1 h-1 rounded-full overflow-hidden bg-zinc-800">
               <motion.div
-                className="h-full rounded-full"
-                style={{ background: 'linear-gradient(90deg, #06b6d4, #8b5cf6)' }}
+                className="h-full rounded-full bg-white"
                 initial={{ width: '0%' }}
                 animate={{ width: i <= step ? '100%' : '0%' }}
-                transition={{ duration: 0.5 }}
+                transition={{ duration: 0.3 }}
               />
             </div>
           ))}

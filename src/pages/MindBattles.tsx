@@ -62,34 +62,34 @@ export default function MindBattles() {
       {mode === 'lobby' && (
         <>
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-neon-amber/20 to-neon-pink/20 flex items-center justify-center">
-              <Swords className="w-6 h-6 text-neon-amber" />
+            <div className="w-10 h-10 rounded-lg bg-zinc-900 border border-white/10 flex items-center justify-center text-zinc-300">
+              <Swords className="w-5 h-5 text-zinc-300" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold">Mind Battles 🎮</h1>
-              <p className="text-sm text-slate-400">Challenge your knowledge in real-time quizzes</p>
+              <h1 className="text-xl font-bold tracking-tight text-white">Mind Battles</h1>
+              <p className="text-xs font-mono text-zinc-400">Real-time synchronized concept duels and problem sprints</p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="glass rounded-2xl p-6 glass-hover cursor-pointer group" onClick={startBattle}>
-              <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-neon-cyan to-neon-violet flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
-                <Zap className="w-7 h-7 text-white" />
+            <div className="rounded-xl border border-white/[0.07] bg-[#121215]/80 p-5 hover:border-white/[0.14] cursor-pointer group transition-all" onClick={startBattle}>
+              <div className="w-10 h-10 rounded-lg bg-zinc-900 border border-white/10 flex items-center justify-center mb-3 text-zinc-300 group-hover:text-white transition-colors">
+                <Play className="w-5 h-5" />
               </div>
-              <h3 className="text-lg font-bold mb-1">Quick Battle</h3>
-              <p className="text-sm text-slate-400">5 random questions, test your speed!</p>
-              <button className="btn-primary mt-4 w-full flex items-center justify-center gap-2">
-                <Play className="w-4 h-4" /> Start Now
+              <h3 className="text-sm font-semibold text-zinc-100 mb-1">Quick Battle Sprint</h3>
+              <p className="text-xs text-zinc-400 mb-4">5 timed questions across algorithms and core concepts.</p>
+              <button className="btn-primary w-full text-xs py-2.5">
+                <Play className="w-3.5 h-3.5" /> Start Duel
               </button>
             </div>
-            <div className="glass rounded-2xl p-6">
-              <h3 className="text-lg font-bold mb-4 flex items-center gap-2"><Trophy className="w-5 h-5 text-neon-amber" /> Leaderboard</h3>
-              <div className="space-y-2">
+            <div className="rounded-xl border border-white/[0.07] bg-[#121215]/80 p-5">
+              <h3 className="text-sm font-semibold text-zinc-100 mb-3 flex items-center gap-2"><Trophy className="w-4 h-4 text-zinc-400" /> Standings</h3>
+              <div className="space-y-1.5 font-mono text-xs">
                 {['CosmicOwl42', 'NeonFox88', 'SilentWolf11', 'BrightEagle7'].map((name, i) => (
-                  <div key={name} className="flex items-center gap-3 p-2 rounded-lg hover:bg-white/5 transition-colors">
-                    <span className="text-lg w-6 text-center">{i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : `#${i+1}`}</span>
-                    <span className="flex-1 text-sm font-medium">{name}</span>
-                    <span className="text-sm font-bold text-neon-amber">{(1500 - i * 280)}pts</span>
+                  <div key={name} className="flex items-center gap-3 p-2 rounded-lg bg-zinc-900/50 border border-white/[0.04]">
+                    <span className="text-xs text-zinc-500 w-4">{i + 1}.</span>
+                    <span className="flex-1 text-zinc-200">{name}</span>
+                    <span className="font-bold text-zinc-300">{(1500 - i * 280)} pts</span>
                   </div>
                 ))}
               </div>
@@ -126,22 +126,22 @@ export default function MindBattles() {
             <span className="badge badge-amber">{q.topic}</span>
             <span className="badge badge-violet flex items-center gap-1"><Star className="w-3 h-3" />{score} pts</span>
           </div>
-          <div className="w-full h-1.5 rounded-full bg-dark-600 mb-8 overflow-hidden">
-            <div className="h-full rounded-full bg-gradient-to-r from-neon-cyan to-neon-violet transition-all" style={{ width: `${((currentQ) / QUIZ_QUESTIONS.length) * 100}%` }} />
+          <div className="w-full h-1 rounded-full bg-zinc-800 mb-8 overflow-hidden">
+            <div className="h-full rounded-full bg-white transition-all" style={{ width: `${((currentQ) / QUIZ_QUESTIONS.length) * 100}%` }} />
           </div>
-          <motion.div key={q.id} initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} className="glass rounded-2xl p-8">
-            <h2 className="text-xl font-bold mb-6">{q.question}</h2>
-            <div className="space-y-3">
+          <motion.div key={q.id} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="rounded-xl border border-white/[0.08] bg-[#121215]/90 p-6">
+            <h2 className="text-base font-semibold text-white mb-5">{q.question}</h2>
+            <div className="space-y-2.5">
               {q.options.map((opt, i) => (
                 <button key={i} onClick={() => submitAnswer(i)} disabled={selectedAnswer !== null}
-                  className={cn('w-full text-left px-5 py-4 rounded-xl text-sm font-medium transition-all duration-300 flex items-center gap-3',
-                    selectedAnswer === null ? 'glass-light hover:bg-white/5 hover:border-neon-cyan/30'
-                    : i === q.answer ? 'bg-neon-emerald/20 border border-neon-emerald/30 text-neon-emerald'
-                    : selectedAnswer === i ? 'bg-red-500/20 border border-red-500/30 text-red-400' : 'glass-light opacity-40')}>
-                  <span className="w-8 h-8 rounded-lg bg-dark-600 flex items-center justify-center font-mono text-xs">{String.fromCharCode(65 + i)}</span>
-                  <span className="flex-1">{opt}</span>
-                  {selectedAnswer !== null && i === q.answer && <Check className="w-5 h-5 text-neon-emerald" />}
-                  {selectedAnswer === i && i !== q.answer && <X className="w-5 h-5 text-red-400" />}
+                  className={cn('w-full text-left px-4 py-3 rounded-lg text-xs font-mono transition-all duration-150 flex items-center gap-3 border',
+                    selectedAnswer === null ? 'border-white/[0.06] bg-zinc-900/50 hover:bg-zinc-800 hover:border-white/[0.12] text-zinc-300'
+                    : i === q.answer ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+                    : selectedAnswer === i ? 'bg-red-500/10 border-red-500/30 text-red-400' : 'border-white/[0.04] bg-zinc-900/20 opacity-40 text-zinc-500')}>
+                  <span className="w-6 h-6 rounded bg-zinc-800 flex items-center justify-center text-xs text-zinc-400">{String.fromCharCode(65 + i)}</span>
+                  <span className="flex-1 text-zinc-200">{opt}</span>
+                  {selectedAnswer !== null && i === q.answer && <Check className="w-4 h-4 text-emerald-400" />}
+                  {selectedAnswer === i && i !== q.answer && <X className="w-4 h-4 text-red-400" />}
                 </button>
               ))}
             </div>
@@ -150,22 +150,22 @@ export default function MindBattles() {
       )}
 
       {mode === 'results' && (
-        <motion.div initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="max-w-md mx-auto text-center glass rounded-2xl p-10">
-          <div className="text-6xl mb-4">🏆</div>
-          <h2 className="text-3xl font-bold mb-2">Battle Complete!</h2>
-          <p className="text-slate-400 mb-6">Great effort!</p>
-          <div className="text-5xl font-black gradient-text mb-6">{score} pts</div>
-          <div className="flex justify-center gap-6 mb-8">
+        <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="max-w-md mx-auto text-center rounded-xl border border-white/[0.08] bg-[#121215]/90 p-8">
+          <div className="text-4xl mb-3">⚡</div>
+          <h2 className="text-2xl font-bold tracking-tight text-white mb-1">Session Complete</h2>
+          <p className="text-xs font-mono text-zinc-400 mb-6">Score calculated from accuracy and velocity</p>
+          <div className="text-4xl font-mono font-bold text-white mb-6">{score} <span className="text-sm font-normal text-zinc-500">pts</span></div>
+          <div className="flex justify-center gap-6 mb-8 font-mono">
             <div className="text-center">
-              <div className="text-2xl font-bold text-neon-emerald">{answers.filter((a, i) => a === QUIZ_QUESTIONS[i].answer).length}</div>
-              <div className="text-xs text-slate-500">Correct</div>
+              <div className="text-xl font-bold text-emerald-400">{answers.filter((a, i) => a === QUIZ_QUESTIONS[i].answer).length}</div>
+              <div className="text-[11px] text-zinc-500">Correct</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl font-bold text-red-400">{answers.filter((a, i) => a !== QUIZ_QUESTIONS[i].answer).length}</div>
-              <div className="text-xs text-slate-500">Wrong</div>
+              <div className="text-xl font-bold text-red-400">{answers.filter((a, i) => a !== QUIZ_QUESTIONS[i].answer).length}</div>
+              <div className="text-[11px] text-zinc-500">Incorrect</div>
             </div>
           </div>
-          <button onClick={() => setMode('lobby')} className="btn-primary w-full py-3">Back to Lobby</button>
+          <button onClick={() => setMode('lobby')} className="btn-primary w-full py-2.5 text-xs">Back to Lobby</button>
         </motion.div>
       )}
     </motion.div>

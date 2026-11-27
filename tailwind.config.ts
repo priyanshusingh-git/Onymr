@@ -9,18 +9,25 @@ export default {
     extend: {
       colors: {
         dark: {
-          900: '#0a0a1a',
-          800: '#0f0f2a',
-          700: '#161638',
-          600: '#1e1e48',
-          500: '#2a2a5a',
+          950: '#09090b',
+          900: '#121215',
+          800: '#18181b',
+          700: '#27272a',
+          600: '#3f3f46',
+          500: '#52525b',
+        },
+        brand: {
+          50: '#f0fdf4',
+          400: '#4ade80',
+          500: '#22c55e',
+          600: '#16a34a',
         },
         neon: {
-          cyan: '#06b6d4',
-          violet: '#8b5cf6',
-          emerald: '#10b981',
-          pink: '#ec4899',
-          amber: '#f59e0b',
+          cyan: '#38bdf8',
+          violet: '#818cf8',
+          emerald: '#34d399',
+          pink: '#f472b6',
+          amber: '#fbbf24',
         }
       },
       fontFamily: {

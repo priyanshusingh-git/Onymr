@@ -54,35 +54,35 @@ export default function DailyChallenge() {
   return (
     <motion.div variants={container} initial="hidden" animate="show" className="max-w-2xl mx-auto space-y-6">
       <motion.div variants={item} className="flex items-center gap-3">
-        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-neon-amber/20 to-neon-pink/20 flex items-center justify-center">
-          <Trophy className="w-6 h-6 text-neon-amber" />
+        <div className="w-10 h-10 rounded-lg bg-zinc-900 border border-white/10 flex items-center justify-center text-zinc-300">
+          <Trophy className="w-5 h-5 text-zinc-300" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold">Daily Challenges 🏆</h1>
-          <p className="text-sm text-slate-400">Test yourself daily, build your streak</p>
+          <h1 className="text-xl font-bold tracking-tight text-white">Daily Problem</h1>
+          <p className="text-xs font-mono text-zinc-400">Daily conceptual checks to maintain problem-solving momentum</p>
         </div>
       </motion.div>
 
       {/* Stats */}
       <motion.div variants={item} className="grid grid-cols-3 gap-3">
         {[
-          { label: 'Score', value: totalScore, icon: Star, color: 'text-neon-amber' },
-          { label: 'Streak', value: '3 days', icon: Flame, color: 'text-neon-pink' },
-          { label: 'Completed', value: `${completed.length}/${CHALLENGES.length}`, icon: Check, color: 'text-neon-emerald' },
+          { label: 'Score', value: totalScore, icon: Star, color: 'text-zinc-200' },
+          { label: 'Streak', value: '3 days', icon: Flame, color: 'text-zinc-200' },
+          { label: 'Completed', value: `${completed.length}/${CHALLENGES.length}`, icon: Check, color: 'text-emerald-400' },
         ].map((s) => (
-          <div key={s.label} className="glass rounded-xl p-4 text-center">
-            <s.icon className={`w-5 h-5 mx-auto mb-1 ${s.color}`} />
-            <div className={`text-xl font-bold ${s.color}`}>{s.value}</div>
-            <div className="text-xs text-slate-500">{s.label}</div>
+          <div key={s.label} className="rounded-xl border border-white/[0.06] bg-[#121215]/80 p-3.5 text-center">
+            <s.icon className={`w-4 h-4 mx-auto mb-1 ${s.color}`} />
+            <div className={`text-lg font-mono font-bold ${s.color}`}>{s.value}</div>
+            <div className="text-[11px] font-mono text-zinc-500">{s.label}</div>
           </div>
         ))}
       </motion.div>
 
       {/* Progress */}
-      <motion.div variants={item} className="flex gap-2">
+      <motion.div variants={item} className="flex gap-1.5">
         {CHALLENGES.map((_, i) => (
-          <div key={i} className={cn('flex-1 h-2 rounded-full transition-all',
-            completed.includes(i) ? 'bg-gradient-to-r from-neon-cyan to-neon-violet' : i === currentIdx ? 'bg-neon-violet/30' : 'bg-dark-600'
+          <div key={i} className={cn('flex-1 h-1 rounded-full transition-all',
+            completed.includes(i) ? 'bg-white' : i === currentIdx ? 'bg-zinc-600' : 'bg-zinc-800'
           )} />
         ))}
       </motion.div>
@@ -102,36 +102,34 @@ export default function DailyChallenge() {
         <div className="space-y-3">
           {challenge.options.map((opt, i) => (
             <button key={i} onClick={() => handleAnswer(i)} disabled={selected !== null}
-              className={cn('w-full text-left px-5 py-3.5 rounded-xl text-sm font-medium transition-all duration-300 flex items-center gap-3',
-                selected === null ? 'glass-light hover:bg-white/5'
-                : i === challenge.answer ? 'bg-neon-emerald/20 border border-neon-emerald/30 text-neon-emerald'
-                : selected === i ? 'bg-red-500/20 border border-red-500/30 text-red-400' : 'glass-light opacity-40')}>
-              <span className="w-8 h-8 rounded-lg bg-dark-600 flex items-center justify-center font-mono text-xs">{String.fromCharCode(65 + i)}</span>
+              className={cn('w-full text-left px-4 py-3 rounded-lg text-xs font-mono transition-all duration-150 flex items-center gap-3 border',
+                selected === null ? 'border-white/[0.06] bg-zinc-900/50 hover:bg-zinc-800 hover:border-white/[0.12] text-zinc-300'
+                : i === challenge.answer ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300'
+                : selected === i ? 'bg-red-500/10 border-red-500/30 text-red-400' : 'border-white/[0.04] bg-zinc-900/20 opacity-40 text-zinc-500')}>
+              <span className="w-6 h-6 rounded bg-zinc-800 flex items-center justify-center font-mono text-xs text-zinc-400">{String.fromCharCode(65 + i)}</span>
               {opt}
-              {selected !== null && i === challenge.answer && <Check className="w-4 h-4 ml-auto" />}
-              {selected === i && i !== challenge.answer && <X className="w-4 h-4 ml-auto" />}
+              {selected !== null && i === challenge.answer && <Check className="w-4 h-4 ml-auto text-emerald-400" />}
+              {selected === i && i !== challenge.answer && <X className="w-4 h-4 ml-auto text-red-400" />}
             </button>
           ))}
         </div>
 
         {selected !== null && (
-          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="mt-6">
-            <div className={cn('p-4 rounded-xl text-sm mb-4',
-              selected === challenge.answer ? 'bg-neon-emerald/10 border border-neon-emerald/20' : 'bg-red-500/10 border border-red-500/20')}>
-              <p className={selected === challenge.answer ? 'text-neon-emerald' : 'text-red-400'}>
-                {selected === challenge.answer ? '✅ Correct!' : '❌ Incorrect'} — {challenge.explanation}
+          <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mt-5">
+            <div className={cn('p-3 rounded-lg text-xs font-mono mb-4 border',
+              selected === challenge.answer ? 'bg-emerald-500/10 border-emerald-500/20 text-emerald-300' : 'bg-red-500/10 border-red-500/20 text-red-400')}>
+              <p>
+                {selected === challenge.answer ? 'Correct.' : 'Incorrect.'} {challenge.explanation}
               </p>
             </div>
             {currentIdx < CHALLENGES.length - 1 && (
-              <button onClick={nextChallenge} className="btn-primary w-full flex items-center justify-center gap-2">
-                Next Challenge <ArrowRight className="w-4 h-4" />
+              <button onClick={nextChallenge} className="btn-primary w-full text-xs py-2.5">
+                Next Problem <ArrowRight className="w-3.5 h-3.5" />
               </button>
             )}
             {currentIdx === CHALLENGES.length - 1 && (
-              <div className="text-center p-4">
-                <Sparkles className="w-8 h-8 text-neon-amber mx-auto mb-2" />
-                <p className="font-bold text-lg">All challenges completed!</p>
-                <p className="text-sm text-slate-400">Come back tomorrow for new ones</p>
+              <div className="text-center p-3 text-xs font-mono text-zinc-400">
+                All daily problems completed for this cycle.
               </div>
             )}
           </motion.div>

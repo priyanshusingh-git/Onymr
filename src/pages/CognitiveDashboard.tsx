@@ -74,54 +74,50 @@ export default function CognitiveDashboard() {
   return (
     <motion.div variants={container} initial="hidden" animate="show" className="space-y-6">
       <motion.div variants={item}>
-        <h1 className="text-3xl font-bold flex items-center gap-3"><BarChart3 className="w-7 h-7 text-neon-cyan" /> Cognitive Growth</h1>
-        <p className="text-slate-400 mt-1">Track your learning journey</p>
+        <h1 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2.5">
+          <BarChart3 className="w-5 h-5 text-zinc-400" /> Cognitive Telemetry
+        </h1>
+        <p className="text-xs font-mono text-zinc-400 mt-1">Private client-side focus and topic metrics</p>
       </motion.div>
 
       {/* Stats Grid */}
       <motion.div variants={item} className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3">
         {stats.map((s) => (
-          <div key={s.label} className="glass rounded-xl p-4 text-center glass-hover">
-            <s.icon className="w-5 h-5 mx-auto mb-2" style={{ color: s.color }} />
-            <div className="text-lg font-bold" style={{ color: s.color }}>{s.value}</div>
-            <div className="text-xs text-slate-500">{s.label}</div>
+          <div key={s.label} className="rounded-xl border border-white/[0.06] bg-[#121215]/80 p-3.5 text-center">
+            <s.icon className="w-4 h-4 mx-auto mb-1.5 text-zinc-400" />
+            <div className="text-base font-mono font-bold text-zinc-100">{s.value}</div>
+            <div className="text-[11px] font-mono text-zinc-500">{s.label}</div>
           </div>
         ))}
       </motion.div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         {/* Growth Chart */}
-        <motion.div variants={item} className="glass rounded-2xl p-6">
-          <h3 className="font-semibold mb-4 flex items-center gap-2"><TrendingUp className="w-4 h-4 text-neon-cyan" /> Growth Over Time</h3>
-          <ResponsiveContainer width="100%" height={250}>
+        <motion.div variants={item} className="rounded-xl border border-white/[0.07] bg-[#121215]/80 p-5">
+          <h3 className="text-sm font-semibold text-zinc-200 mb-4 flex items-center gap-2"><TrendingUp className="w-4 h-4 text-zinc-400" /> Growth Over Time</h3>
+          <ResponsiveContainer width="100%" height={240}>
             <AreaChart data={growthData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
-              <XAxis dataKey="week" stroke="#64748b" fontSize={12} />
-              <YAxis stroke="#64748b" fontSize={12} />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" />
+              <XAxis dataKey="week" stroke="#71717a" fontSize={11} />
+              <YAxis stroke="#71717a" fontSize={11} />
               <Tooltip content={<CustomTooltip />} />
-              <Area type="monotone" dataKey="knowledge" stroke="#06b6d4" fill="#06b6d4" fillOpacity={0.1} name="Knowledge" />
-              <Area type="monotone" dataKey="focus" stroke="#8b5cf6" fill="#8b5cf6" fillOpacity={0.1} name="Focus" />
-              <Area type="monotone" dataKey="collaboration" stroke="#10b981" fill="#10b981" fillOpacity={0.1} name="Collaboration" />
+              <Area type="monotone" dataKey="knowledge" stroke="#f4f4f5" fill="#f4f4f5" fillOpacity={0.06} name="Knowledge" />
+              <Area type="monotone" dataKey="focus" stroke="#a1a1aa" fill="#a1a1aa" fillOpacity={0.04} name="Focus" />
+              <Area type="monotone" dataKey="collaboration" stroke="#10b981" fill="#10b981" fillOpacity={0.05} name="Collaboration" />
             </AreaChart>
           </ResponsiveContainer>
         </motion.div>
 
         {/* Focus Time */}
-        <motion.div variants={item} className="glass rounded-2xl p-6">
-          <h3 className="font-semibold mb-4 flex items-center gap-2"><Clock className="w-4 h-4 text-neon-violet" /> Focus Time This Week</h3>
-          <ResponsiveContainer width="100%" height={250}>
+        <motion.div variants={item} className="rounded-xl border border-white/[0.07] bg-[#121215]/80 p-5">
+          <h3 className="text-sm font-semibold text-zinc-200 mb-4 flex items-center gap-2"><Clock className="w-4 h-4 text-zinc-400" /> Focus Time This Week</h3>
+          <ResponsiveContainer width="100%" height={240}>
             <BarChart data={focusData}>
-              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
-              <XAxis dataKey="day" stroke="#64748b" fontSize={12} />
-              <YAxis stroke="#64748b" fontSize={12} />
+              <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.04)" />
+              <XAxis dataKey="day" stroke="#71717a" fontSize={11} />
+              <YAxis stroke="#71717a" fontSize={11} />
               <Tooltip content={<CustomTooltip />} />
-              <Bar dataKey="minutes" fill="url(#barGradient)" radius={[6, 6, 0, 0]} name="Minutes" />
-              <defs>
-                <linearGradient id="barGradient" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#8b5cf6" />
-                  <stop offset="100%" stopColor="#06b6d4" />
-                </linearGradient>
-              </defs>
+              <Bar dataKey="minutes" fill="#e4e4e7" radius={[4, 4, 0, 0]} name="Minutes" />
             </BarChart>
           </ResponsiveContainer>
         </motion.div>
@@ -166,8 +162,8 @@ export default function CognitiveDashboard() {
       </div>
 
       {/* Reputation */}
-      <motion.div variants={item} className="glass rounded-2xl p-6">
-        <h3 className="font-semibold mb-4 flex items-center gap-2"><Star className="w-4 h-4 text-neon-amber" /> Reputation Progress</h3>
+      <motion.div variants={item} className="rounded-xl border border-white/[0.07] bg-[#121215]/80 p-5">
+        <h3 className="text-sm font-semibold text-zinc-200 mb-4 flex items-center gap-2"><Star className="w-4 h-4 text-zinc-400" /> Reputation Tiers</h3>
         <div className="flex items-center gap-4">
           {[
             { label: 'Novice', emoji: '🌱', min: 0 },
@@ -177,12 +173,12 @@ export default function CognitiveDashboard() {
             { label: 'Legend', emoji: '💎', min: 250 },
           ].map((t, i, arr) => (
             <div key={t.label} className="flex-1 text-center">
-              <div className={`text-2xl mb-1 ${(user?.reputation || 0) >= t.min ? '' : 'opacity-30'}`}>{t.emoji}</div>
-              <div className="text-xs font-medium">{t.label}</div>
-              <div className="text-[10px] text-slate-500">{t.min}+ rep</div>
+              <div className={`text-xl mb-1 ${(user?.reputation || 0) >= t.min ? '' : 'opacity-30'}`}>{t.emoji}</div>
+              <div className="text-xs font-mono font-medium text-zinc-300">{t.label}</div>
+              <div className="text-[10px] font-mono text-zinc-500">{t.min}+ rep</div>
               {i < arr.length - 1 && (
-                <div className="h-0.5 bg-dark-600 mt-2 rounded-full overflow-hidden">
-                  <div className="h-full bg-gradient-to-r from-neon-cyan to-neon-violet" style={{ width: `${Math.min(100, ((user?.reputation || 0) - t.min) / (arr[i + 1].min - t.min) * 100)}%` }} />
+                <div className="h-0.5 bg-zinc-800 mt-2 rounded-full overflow-hidden">
+                  <div className="h-full bg-white transition-all" style={{ width: `${Math.min(100, ((user?.reputation || 0) - t.min) / (arr[i + 1].min - t.min) * 100)}%` }} />
                 </div>
               )}
             </div>

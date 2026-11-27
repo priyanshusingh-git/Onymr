@@ -73,12 +73,12 @@ export default function ThoughtDrops() {
   return (
     <motion.div variants={container} initial="hidden" animate="show" className="max-w-3xl mx-auto space-y-6">
       <motion.div variants={item} className="flex items-center gap-3">
-        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-neon-pink/20 to-neon-violet/20 flex items-center justify-center">
-          <MessageCircle className="w-6 h-6 text-neon-pink" />
+        <div className="w-10 h-10 rounded-lg bg-zinc-900 border border-white/10 flex items-center justify-center text-zinc-300">
+          <MessageCircle className="w-5 h-5 text-zinc-300" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold">Thought Drops 💭</h1>
-          <p className="text-sm text-slate-400">Drop questions, get crowd answers</p>
+          <h1 className="text-xl font-bold tracking-tight text-white">Thought Drops</h1>
+          <p className="text-xs font-mono text-zinc-400">Post anonymous doubts and crowd-source peer clarifications</p>
         </div>
       </motion.div>
 
@@ -120,15 +120,15 @@ export default function ThoughtDrops() {
                 <p className="text-sm mb-3">{thought.text}</p>
                 <div className="flex items-center gap-4">
                   <button onClick={() => setThoughts((prev) => prev.map((t) => t.id === thought.id ? { ...t, upvotes: t.upvotes + 1 } : t))}
-                    className="flex items-center gap-1 text-xs text-slate-400 hover:text-neon-cyan transition-colors">
-                    <TrendingUp className="w-3 h-3" /> {thought.upvotes}
+                    className="flex items-center gap-1 text-xs text-zinc-400 hover:text-white transition-colors">
+                    <TrendingUp className="w-3.5 h-3.5" /> {thought.upvotes}
                   </button>
                   <button onClick={() => setExpanded(expanded === thought.id ? null : thought.id)}
-                    className="flex items-center gap-1 text-xs text-slate-400 hover:text-neon-violet transition-colors">
-                    <MessageCircle className="w-3 h-3" /> {thought.answers.length} answers
-                    {expanded === thought.id ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
+                    className="flex items-center gap-1 text-xs text-zinc-400 hover:text-white transition-colors">
+                    <MessageCircle className="w-3.5 h-3.5" /> {thought.answers.length} answers
+                    {expanded === thought.id ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
                   </button>
-                  {thought.hasAIAnswer && <span className="flex items-center gap-1 text-xs text-neon-emerald"><Brain className="w-3 h-3" /> AI answered</span>}
+                  {thought.hasAIAnswer && <span className="flex items-center gap-1 text-xs font-mono text-emerald-400"><Brain className="w-3 h-3" /> AI answered</span>}
                 </div>
               </div>
             </div>

@@ -123,21 +123,21 @@ export default function AIAssistant() {
   return (
     <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="max-w-4xl mx-auto space-y-4">
       <div className="flex items-center gap-3">
-        <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-neon-emerald/20 to-neon-cyan/20 flex items-center justify-center">
-          <Brain className="w-6 h-6 text-neon-emerald" />
+        <div className="w-10 h-10 rounded-lg bg-zinc-900 border border-white/10 flex items-center justify-center text-zinc-300">
+          <Brain className="w-5 h-5 text-zinc-300" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold">AI Study Assistant</h1>
-          <p className="text-sm text-slate-400">Explain, quiz, summarize — powered by AI</p>
+          <h1 className="text-xl font-bold tracking-tight text-white">Study Co-Pilot</h1>
+          <p className="text-xs font-mono text-zinc-400">Contextual concept breakdowns, adaptive quizzes, and doubt resolution</p>
         </div>
       </div>
 
       {/* Quick Prompts */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
         {QUICK_PROMPTS.map((qp) => (
-          <button key={qp.label} onClick={() => setInput(qp.prompt)} className="glass glass-hover rounded-xl p-3 text-left group">
-            <qp.icon className="w-4 h-4 text-neon-cyan mb-1" />
-            <p className="text-xs font-medium text-slate-300 group-hover:text-white">{qp.label}</p>
+          <button key={qp.label} onClick={() => setInput(qp.prompt)} className="rounded-xl border border-white/[0.06] bg-[#121215]/60 hover:bg-[#16161a] hover:border-white/[0.12] p-3 text-left group transition-all duration-150">
+            <qp.icon className="w-4 h-4 text-zinc-400 group-hover:text-white mb-1 transition-colors" />
+            <p className="text-xs font-medium text-zinc-300 group-hover:text-white transition-colors">{qp.label}</p>
           </button>
         ))}
       </div>
@@ -149,14 +149,14 @@ export default function AIAssistant() {
             <motion.div key={msg.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
               className={msg.role === 'user' ? 'flex justify-end' : 'flex justify-start'}>
               <div className={msg.role === 'user' ? 'chat-bubble chat-bubble-self' : 'max-w-[85%] glass-light rounded-2xl rounded-bl-sm px-5 py-4'}>
-                {msg.role === 'assistant' && <div className="flex items-center gap-2 mb-2 text-xs text-neon-emerald"><Brain className="w-3 h-3" /> AI Assistant</div>}
-                <div className="text-sm whitespace-pre-wrap leading-relaxed">{msg.content}</div>
+                {msg.role === 'assistant' && <div className="flex items-center gap-1.5 mb-2 text-xs font-mono text-zinc-400"><Brain className="w-3.5 h-3.5 text-zinc-300" /> Assistant</div>}
+                <div className="text-sm whitespace-pre-wrap leading-relaxed text-zinc-200">{msg.content}</div>
               </div>
             </motion.div>
           ))}
           {isTyping && (
-            <div className="flex gap-2 items-center text-sm text-slate-400">
-              <Brain className="w-4 h-4 text-neon-emerald animate-pulse" />
+            <div className="flex gap-2 items-center text-xs font-mono text-zinc-400">
+              <Brain className="w-3.5 h-3.5 text-zinc-400 animate-pulse" />
               <div className="flex gap-1"><div className="typing-dot" /><div className="typing-dot" /><div className="typing-dot" /></div>
             </div>
           )}
