@@ -1,14 +1,16 @@
 import { useState } from 'react';
-import { Outlet, NavLink, useNavigate } from 'react-router-dom';
+import { Outlet, NavLink, useNavigate, Link } from 'react-router-dom';
 import { useAuthStore } from '@/stores/authStore';
 import { useUIStore } from '@/stores/uiStore';
 import { cn, getReputationTier } from '@/lib/utils';
 import {
   LayoutDashboard, BookOpen, Plus, Brain, Swords, MessageCircle,
-  Trophy, BarChart3, Menu, X, LogOut, Shield, Eye, EyeOff, Zap
+  Trophy, BarChart3, Menu, X, LogOut, Shield, Eye, EyeOff, Zap,
+  GraduationCap, User
 } from 'lucide-react';
 
 const NAV_ITEMS = [
+  { path: '/profile', label: 'Student Hub', icon: GraduationCap },
   { path: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { path: '/rooms', label: 'Study Rooms', icon: BookOpen },
   { path: '/ai', label: 'AI Assistant', icon: Brain },
@@ -66,24 +68,23 @@ export default function Layout() {
         {/* User Card */}
         {user && (
           <div className="p-3.5 mx-3 mt-3 rounded-xl border border-white/[0.06] bg-[#121215]/70">
-            <div className="flex items-center gap-3 mb-2.5">
+            <Link to="/profile" className="flex items-center gap-3 mb-2.5 group">
               <div
-                className="w-9 h-9 rounded-lg flex items-center justify-center text-base border border-white/10"
+                className="w-9 h-9 rounded-lg flex items-center justify-center text-base border border-white/10 group-hover:scale-105 transition-transform"
                 style={{ backgroundColor: (user.avatar.color || '#27272a') + '25' }}
               >
                 {user.avatar.emoji}
               </div>
               <div className="flex-1 min-w-0">
-                <p className="text-xs font-medium text-zinc-200 truncate">
-                  {user.isAnonymous ? 'Anonymous Peer' : user.nickname}
+                <p className="text-xs font-semibold text-zinc-100 truncate group-hover:text-neon-cyan transition-colors">
+                  {user.name || user.alias || user.nickname}
                 </p>
-                {tier && (
-                  <p className="text-[11px] font-mono text-zinc-400">
-                    {tier.label} · {user.reputation} rep
-                  </p>
-                )}
+                <p className="text-[10px] font-mono text-zinc-400 truncate">
+                  Alias: {user.alias || user.nickname}
+                </p>
               </div>
-            </div>
+            </Link>
+
             <button
               onClick={toggleIdentity}
               className="w-full flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-mono transition-all duration-200 bg-zinc-900 hover:bg-zinc-850 border border-white/5 text-zinc-300 hover:text-white"
@@ -91,15 +92,25 @@ export default function Layout() {
               {user.isAnonymous ? (
                 <>
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
-                  <span>Anonymous Mode</span>
+                  <span>Anonymous Mask</span>
                 </>
               ) : (
                 <>
                   <span className="w-1.5 h-1.5 rounded-full bg-indigo-400" />
-                  <span>Nickname Mode</span>
+                  <span>Public Alias</span>
                 </>
               )}
             </button>
+
+            {!user.hasAccount && !user.email && (
+              <Link
+                to="/auth?mode=register"
+                className="mt-2.5 w-full flex items-center justify-center gap-1.5 py-1.5 px-2 rounded-lg text-[11px] font-medium bg-neon-cyan/10 hover:bg-neon-cyan/20 text-neon-cyan border border-neon-cyan/30 transition-all"
+              >
+                <GraduationCap className="w-3.5 h-3.5" />
+                <span>Save Stats (Create Account)</span>
+              </Link>
+            )}
           </div>
         )}
 

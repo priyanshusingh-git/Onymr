@@ -3,7 +3,10 @@ import { generateNickname, generateAvatar } from '@/lib/utils';
 
 export interface UserSession {
   id: string;
+  name?: string;
+  email?: string;
   nickname: string;
+  alias?: string;
   avatar: { emoji: string; color: string };
   mood: string | null;
   interests: string[];
@@ -14,6 +17,8 @@ export interface UserSession {
   totalFocusMinutes: number;
   doubtsResolved: number;
   battlesWon: number;
+  hasAccount?: boolean;
+  createdAt?: string;
 }
 
 interface AuthState {
@@ -26,6 +31,7 @@ interface AuthState {
   toggleIdentity: () => void;
   updateReputation: (delta: number) => void;
   updateStats: (stats: Partial<UserSession>) => void;
+  updateUser: (updated: Partial<UserSession>) => void;
   setOnboarded: (val: boolean) => void;
 }
 
@@ -80,6 +86,15 @@ export const useAuthStore = create<AuthState>((set) => ({
     set((state) => {
       if (!state.user) return state;
       const user = { ...state.user, ...stats };
+      localStorage.setItem('onymr_user', JSON.stringify(user));
+      return { user };
+    });
+  },
+
+  updateUser: (updated) => {
+    set((state) => {
+      if (!state.user) return state;
+      const user = { ...state.user, ...updated };
       localStorage.setItem('onymr_user', JSON.stringify(user));
       return { user };
     });

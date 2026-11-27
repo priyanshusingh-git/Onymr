@@ -5,6 +5,7 @@ const cors = require('cors');
 const dotenv = require('dotenv');
 const path = require('path');
 
+dotenv.config({ path: path.resolve(__dirname, '.env') });
 dotenv.config();
 
 const authRoutes = require('./routes/authRoutes');
@@ -14,6 +15,7 @@ const thoughtRoutes = require('./routes/thoughtRoutes');
 const aiRoutes = require('./routes/aiRoutes');
 const progressRoutes = require('./routes/progressRoutes');
 const setupSocketHandlers = require('./config/socketHandlers');
+const { initDb } = require('./config/postgres');
 
 const app = express();
 const httpServer = createServer(app);
@@ -54,8 +56,8 @@ app.use((err, req, res, next) => {
 });
 
 const PORT = process.env.PORT || 5000;
-httpServer.listen(PORT, () => {
+httpServer.listen(PORT, async () => {
   console.log(`🚀 Onymr server running on port ${PORT}`);
   console.log(`   Environment: ${process.env.NODE_ENV || 'development'}`);
-  console.log(`   Using in-memory storage (privacy-first)`);
+  await initDb();
 });

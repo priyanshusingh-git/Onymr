@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import {
   Shield, Brain, Users, EyeOff, Timer, MessageSquare,
   Swords, BarChart3, Lock, ArrowRight, Sparkles, CheckCircle2,
-  Terminal, Activity
+  Terminal, Activity, GraduationCap, User
 } from 'lucide-react';
 
 const CAPABILITIES = [
@@ -48,7 +48,7 @@ const CAPABILITIES = [
 
 export default function Landing() {
   const navigate = useNavigate();
-  const { login } = useAuthStore();
+  const { login, user } = useAuthStore();
 
   const handleEnter = () => {
     const session = createAnonymousSession();
@@ -82,18 +82,37 @@ export default function Landing() {
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             <div className="hidden sm:flex items-center gap-2 text-xs font-mono text-zinc-400 bg-zinc-900/60 px-3 py-1.5 rounded-lg border border-white/5">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span>Network Active</span>
             </div>
-            <button
-              onClick={handleEnter}
-              className="btn-primary text-xs px-3.5 py-1.5"
-            >
-              Enter Session
-              <ArrowRight className="w-3.5 h-3.5" />
-            </button>
+
+            {user?.hasAccount || user?.email ? (
+              <button
+                onClick={() => navigate('/profile')}
+                className="btn-primary text-xs px-3.5 py-1.5 flex items-center gap-1.5"
+              >
+                <User className="w-3.5 h-3.5" />
+                <span>My Student Hub</span>
+              </button>
+            ) : (
+              <>
+                <button
+                  onClick={() => navigate('/auth?mode=login')}
+                  className="text-xs font-medium text-zinc-300 hover:text-white px-3 py-1.5 rounded-lg border border-white/10 hover:border-white/20 transition-colors"
+                >
+                  Sign In
+                </button>
+                <button
+                  onClick={() => navigate('/auth?mode=register')}
+                  className="btn-primary text-xs px-3.5 py-1.5 flex items-center gap-1.5"
+                >
+                  <GraduationCap className="w-3.5 h-3.5" />
+                  <span>Create Account</span>
+                </button>
+              </>
+            )}
           </div>
         </motion.nav>
 
@@ -149,11 +168,11 @@ export default function Landing() {
               <ArrowRight className="w-4 h-4 ml-1" />
             </button>
             <button
-              onClick={handleEnter}
-              className="btn-secondary text-sm px-5 py-3 w-full sm:w-auto"
+              onClick={() => navigate('/auth?mode=register')}
+              className="btn-secondary text-sm px-5 py-3 w-full sm:w-auto border-neon-cyan/40 hover:border-neon-cyan text-white shadow-lg shadow-neon-cyan/5"
             >
-              <Activity className="w-4 h-4 text-zinc-400" />
-              <span>Browse Active Rooms</span>
+              <GraduationCap className="w-4 h-4 text-neon-cyan" />
+              <span>Create Student Account</span>
             </button>
           </motion.div>
 

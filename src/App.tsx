@@ -3,6 +3,8 @@ import { useAuthStore } from '@/stores/authStore';
 import { Toaster } from 'sonner';
 import Landing from '@/pages/Landing';
 import OnboardVibe from '@/pages/OnboardVibe';
+import Auth from '@/pages/Auth';
+import StudentProfile from '@/pages/StudentProfile';
 import Dashboard from '@/pages/Dashboard';
 import StudyRoom from '@/pages/StudyRoom';
 import CreateRoom from '@/pages/CreateRoom';
@@ -15,9 +17,15 @@ import CognitiveDashboard from '@/pages/CognitiveDashboard';
 import Layout from '@/components/Layout';
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
-  const { token, isOnboarded } = useAuthStore();
+  const { token, user, isOnboarded } = useAuthStore();
   if (!token) return <Navigate to="/" replace />;
-  if (!isOnboarded) return <Navigate to="/onboard" replace />;
+  if (!isOnboarded && !user?.hasAccount && !user?.email) return <Navigate to="/onboard" replace />;
+  return <>{children}</>;
+}
+
+function StudentRoute({ children }: { children: React.ReactNode }) {
+  const { token } = useAuthStore();
+  if (!token) return <Navigate to="/auth" replace />;
   return <>{children}</>;
 }
 
@@ -38,8 +46,10 @@ export default function App() {
       />
       <Routes>
         <Route path="/" element={<Landing />} />
+        <Route path="/auth" element={<Auth />} />
         <Route path="/onboard" element={<OnboardVibe />} />
         <Route element={<Layout />}>
+          <Route path="/profile" element={<StudentRoute><StudentProfile /></StudentRoute>} />
           <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
           <Route path="/rooms" element={<ProtectedRoute><BrowseRooms /></ProtectedRoute>} />
           <Route path="/rooms/create" element={<ProtectedRoute><CreateRoom /></ProtectedRoute>} />
